@@ -1,12 +1,12 @@
 ![PaperDNA · 我的数据能回答论文里的问题吗？虚构案例中，患者第 5 天出院、第 12 天死亡。](cover.svg)
 
-# PaperDNA · 临床预后研究选题初筛
+# PaperDNA · 从论文拆解到跨库选题
 
-**给 Codex 一篇论文的摘要和一份字段说明，检查你的数据能回答什么问题、还缺什么证据。**
+**给 Codex 一篇论文的摘要和几份字段说明。先提炼值得借鉴的研究设计，再逐库判断能否保留原问题，或需要怎样改题。**
 
 A Codex skill for comparing a published prognosis study with a new data dictionary. Check when predictors become available, who enters the analysis and which outcomes are captured.
 
-[下载项目 ZIP](https://github.com/qiuhoudai-dot/paper-dna/archive/refs/heads/main.zip) · [查看技能](SKILL.md) · [阅读案例](demo.md) · [提交虚构反例](https://github.com/qiuhoudai-dot/paper-dna/issues/new)
+[在线体验三道练习](https://qiuhoudai-dot.github.io/paper-dna/) · [下载项目 ZIP](https://github.com/qiuhoudai-dot/paper-dna/archive/refs/heads/main.zip) · [查看技能](SKILL.md) · [阅读案例](demo.md) · [提交虚构反例](https://github.com/qiuhoudai-dot/paper-dna/issues/new)
 
 ## 先做一道题
 
@@ -31,6 +31,12 @@ A 仍需检查漏评、失访、有效事件数和重复就诊。若 A 只写了
 
 案例灵感来自 [Kaeppeli 等（2020）的急诊研究，原文链接见案例页](demo.md)。分诊截止点为本练习设定，两个字典和患者故事均为虚构。
 
+## v0.2.0 新增什么？
+
+1. **拆解创新逻辑**　用原文小节定位作者的做法、证据与局限。分清评分者一致性和预测区分度，给出检验候选贡献的办法。
+2. **逐库迁移**　次日录入的评分，分诊时医生可能已看到纸质版。若系统要自动调用，判断为什么会不同？
+3. **改写选题**　换到出院随访库后，哪些患者不再纳入？30 天从何时开始算？给出改题方案和停止条件。
+
 ## 两种试法
 
 **离线答题**　下载 ZIP 并解压，双击 `index.html`。网页只运行选择题，无需安装 Codex，也不上传答案。
@@ -39,7 +45,7 @@ A 仍需检查漏评、失访、有效事件数和重复就诊。若 A 只写了
 
 ```text
 请读取 SKILL.md，按其中的方法检查 demo.md。分别给出每张表的判断、字段证据和下一步。
-再把 A 的评分时间改成未知，不修改文件，解释为什么判断会改变。
+再用 SKILL.md 末尾的 C 和 D 做跨库迁移。区分手工查阅与自动调用，给出 D 的替代选题。
 ```
 
 想在其他项目中使用，可把含 `SKILL.md` 的文件夹命名为 `paper-dna`，放入 `~/.agents/skills/` 后重新打开 Codex。若目录已存在，先核对已有版本。
