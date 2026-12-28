@@ -1,42 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 540" width="1680" height="540" role="img" aria-labelledby="title desc">
-  <title id="title">PaperDNA · 我的数据能回答论文里的问题吗？</title>
-  <desc id="desc">一例虚构随访。患者第 5 天出院，第 12 天死亡。院内死亡为否，30 天内死亡为是。</desc>
-  <rect width="1680" height="540" fill="#082f35"/>
-  <g fill="none" stroke-width="4" stroke-linecap="round">
-    <path stroke="#93f3c9" d="M80 102 C102 102 100 64 119 64 S138 102 158 102"/>
-    <path stroke="#ffae80" d="M80 64 C102 64 100 102 119 102 S138 64 158 64"/>
-    <path stroke="#93f3c9" stroke-width="2" d="M80 64V102 M86 66V100 M92 70V96 M98 80V86 M106 76V90 M112 69V97 M119 64V102 M126 69V97 M132 76V90 M140 80V86 M146 70V96 M152 66V100 M158 64V102"/>
-    <path stroke="#35605d" stroke-width="2" d="M870 68V472 M944 344H1598"/>
-  </g>
-  <g fill="#f8f6eb" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
-    <g font-family="Consolas,monospace" fill="#b8d8cd" font-size="25" font-weight="bold">
-      <text x="188" y="91" letter-spacing="1">CLINICAL RESEARCH  /  CODEX SKILL</text>
-      <text x="1598" y="97" text-anchor="end">0 — 30 DAYS</text>
-    </g>
-    <text x="72" y="252" font-family="Georgia,serif" font-size="124" font-weight="bold">Paper<tspan fill="#93f3c9">DNA</tspan></text>
-    <text x="80" y="371" font-size="45" font-weight="bold">我的数据能回答论文里的问题吗？</text>
-    <text x="80" y="454" font-size="33" fill="#b8d8cd">核对预测时点、结局定义和随访范围</text>
-    <text x="944" y="99" font-size="33" font-weight="bold">一例虚构随访</text>
-    <path stroke="#578883" stroke-width="10" stroke-dasharray="2 18.53" d="M958 249H1576"/>
-    <path stroke="#628980" stroke-width="4" d="M958 230H1574"/>
-    <path stroke="#93f3c9" stroke-width="8" d="M958 230H1061"/>
-    <path stroke="#93f3c9" stroke-width="2" d="M1027 196L1061 230"/>
-    <path stroke="#ffae80" stroke-width="2" d="M1252 196L1204 230"/>
-    <g fill="#93f3c9" stroke="#082f35" stroke-width="4">
-      <circle cx="958" cy="230" r="11"/>
-      <circle cx="1061" cy="230" r="11"/>
-      <circle cx="1204" cy="230" r="11" fill="#ffae80"/>
-      <circle cx="1574" cy="230" r="11" fill="#f8f6eb"/>
-    </g>
-    <g font-weight="bold" font-size="28">
-      <text x="947" y="299" fill="#93f3c9">分诊</text>
-      <text x="1027" y="179" fill="#93f3c9" text-anchor="middle">第 5 天出院</text>
-      <text x="1252" y="179" fill="#ffae80" text-anchor="middle">第 12 天死亡</text>
-      <text x="1590" y="299" text-anchor="end">第 30 天</text>
-    </g>
-    <text x="945" y="426" font-size="32">院内死亡</text>
-    <text x="1170" y="431" fill="#93f3c9" font-size="54" font-weight="bold">否</text>
-    <text x="1300" y="426" font-size="32">30 天内死亡</text>
-    <text x="1543" y="431" fill="#ffae80" font-size="54" font-weight="bold">是</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 472" width="1600" height="472" role="img" aria-labelledby="title desc">
+<title id="title">PaperDNA · 读完一篇论文，怎么变成自己的课题？</title>
+<desc id="desc">四次测量，两种变化。只看首尾，会漏掉中间的低值。</desc>
+<rect width="1600" height="472" rx="24" fill="#0A3939"/>
+<g font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif" fill="#FAF8EC">
+<g font-family="Georgia, serif" font-size="47" font-weight="bold"><text x="75" y="88">Paper<tspan fill="#A9EED2">DNA</tspan></text></g>
+<text x="78" y="196" font-size="67" font-weight="bold">读完一篇论文，</text>
+<text x="78" y="291" font-size="68" font-weight="bold">怎么变成<tspan fill="#D3F68B">自己的课题？</tspan></text>
+<text x="80" y="398" fill="#BDDCD0" font-size="30">拆解证据　 /　跨学科选题　 /　数据核对　 /　文献初筛</text>
+<path d="M887 72V401" stroke="#45746D" stroke-width="2"/>
+<text x="948" y="94" font-size="34" font-weight="bold">只看首尾，漏掉了什么？</text>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M968 172H1498 M968 252H1498 M968 332H1498" stroke="#50807B" stroke-dasharray="6 9" stroke-width="2"/>
+<path d="M968 172L1144 172L1321 172L1498 172" stroke="#D3F68B" stroke-width="6"/>
+<path d="M968 172L1144 332L1321 252L1498 172" stroke="#FFAA7D" stroke-width="6"/>
+</g>
+<g fill="#D3F68B"><circle cx="968" cy="172" r="13"/><circle cx="1144" cy="172" r="10"/><circle cx="1321" cy="172" r="10"/><circle cx="1498" cy="172" r="13"/></g>
+<g fill="#FFAA7D"><circle cx="968" cy="172" r="7"/><circle cx="1144" cy="332" r="10"/><circle cx="1321" cy="252" r="10"/><circle cx="1498" cy="172" r="7"/></g>
+<g fill="#BDDCD0" font-size="26" text-anchor="middle"><text x="968" y="397">入留观</text><text x="1144" y="397">2 小时</text><text x="1321" y="397">4 小时</text><text x="1498" y="397">6 小时</text></g>
+</g></svg>

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PaperDNA · 同一篇论文，换个库还能做吗？</title>
+<title>PaperDNA · 从论文到自己的课题</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6ee;color:#103536;font:17px/1.7 system-ui,"Microsoft YaHei",sans-serif}
 main{max-width:960px;margin:auto;padding:24px}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -18,10 +18,50 @@ aside{background:#e2eee6;border-left:4px solid #14635c;padding:15px 22px;margin:
 hr,footer{border:none;border-top:1px solid #afc6bb;margin:28px 0 16px;padding-top:16px}select{display:block;width:100%;font-size:16px;margin:5px 0}
 label{font-size:15px}summary{cursor:pointer;font-weight:bold}details{margin-top:20px}
 @media(max-width:620px){section{grid-template-columns:1fr;gap:10px}main{padding:16px}article{padding:12px 16px}button{padding:6px 12px}body{font-size:16px}select{padding:9px}strong{font-size:24px}}
+h1{margin-bottom:18px;font-size:clamp(27px,4.6vw,45px);letter-spacing:-.025em}
+header a{font-size:15px}h2{line-height:1.45}a{text-underline-offset:4px}
+.panel{background:#0a3939;border-radius:18px;padding:25px 28px 16px;color:#f8f8f0}
+.panel b{color:#d6f78e}.panel p{margin:0 0 12px}.panel small{color:#a7dbcf}
+.plot{max-width:640px;margin:16px auto 0;display:block;width:100%;height:auto}
+.choices{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}.choices button{font-size:15px}
+#draft{margin:24px 0}#draft b{display:block;margin-bottom:6px}
+.prompt{background:white;padding:20px;border-radius:12px;border:1px solid #b9cbc3}
+.prompt p{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;margin-bottom:16px}
+#copied{margin-left:10px;font-size:14px}#clinical{margin:36px 0 14px;font-size:27px}
+@media(max-width:620px){.panel{padding:18px 15px 10px}.choices button{padding:8px 10px}header strong{font-size:26px}header a{font-size:14px}.prompt{padding:14px}}
 </style>
 <main>
 <header><strong>Paper<em>DNA</em></strong><a href="https://github.com/qiuhoudai-dot/paper-dna">GitHub 项目 ↗</a></header>
-<h1>同一篇论文，换个库还能做吗？</h1>
+<h1>读完一篇论文，怎么变成自己的课题？</h1>
+<p>一篇<a href="https://doi.org/10.1126/science.adz7928">肿瘤转移研究</a>追踪了不同阶段的变化。它启发我们问，<b>只看最后一次测量，会漏掉什么？</b> 把这个观察角度借到急诊，试试下面的例子。</p>
+<div class="panel">
+<small>选题练习　／　虚构数据 · 收缩压 mmHg</small>
+<h2>第 6 小时都是 110，之前的变化也一样吗？</h2>
+<svg class="plot" viewBox="0 0 560 196" role="img" aria-labelledby="plotTitle">
+<title id="plotTitle">甲和乙入留观及第 6 小时收缩压均为 110。第 2 和第 4 小时，甲为 110、110，乙为 80、95。</title>
+<g stroke="#46716d" stroke-width="1"><path d="M76 44H507M76 140H507" fill="none"/><path d="M76 108H507" stroke-dasharray="4 7"/></g>
+<g fill="#d6e7de" font-size="18" text-anchor="middle"><text x="37" y="50">110</text><text x="37" y="114">90</text><text x="37" y="146">80</text><text x="76" y="185">入留观</text><text x="220" y="185">2 小时</text><text x="364" y="185">4 小时</text><text x="506" y="185">6 小时</text></g>
+<g fill="none" stroke-width="4" stroke-linejoin="round"><path d="M76 44H506" stroke="#bcf385"/><path d="M76 44L220 140L364 92L506 44" stroke="#ffb88f"/></g>
+<g fill="#bcf385"><circle cx="76" cy="44" r="7"/><circle cx="220" cy="44" r="7"/><circle cx="364" cy="44" r="7"/><circle cx="506" cy="44" r="7"/><text x="204" y="24" font-size="19">甲</text></g>
+<g fill="#ffb88f"><circle cx="76" cy="44" r="4"/><circle cx="220" cy="140" r="7"/><circle cx="364" cy="92" r="7"/><circle cx="506" cy="44" r="4"/><text x="269" y="151" font-size="19">乙</text></g></svg>
+<p>只看入留观和第 6 小时收缩压都达到 100 mmHg、仍在留观的成人。<b>第 2 或第 4 小时收缩压低于 90 mmHg</b> 的人，第 6 小时后至第 24 小时是否更常转入 ICU？</p>
+<small>阈值只用于本次练习。连线仅连接四次测量，不能代表连续监测。</small>
+</div>
+<h2 style="margin-top:23px">你的数据能回答这个问题吗？</h2>
+<p>假设都有后续转入时间和随访记录，选一份血压记录看判断。</p>
+<div class="choices" role="group" aria-label="血压记录"><button>四个时点齐全</button><button>只有首尾两次</button><button>测过多次，时间不明</button></div>
+<aside aria-live="polite" id="draft"><b id="fit"></b><p id="why"></p></aside>
+<details><summary>为什么这个选题还要查新？</summary>
+<p>先查既往有没有人比较类似的血压变化和转入 ICU 的风险。换数据库不自动带来创新。即使查到的论文题目相同，也要对照观察窗、人群和结局。此页没有执行文献检索。</p></details>
+<hr>
+<h2>换成你读过的论文</h2>
+<p><a href="https://github.com/qiuhoudai-dot/paper-dna/archive/refs/heads/main.zip">下载项目 ZIP</a> 并解压，在 Codex 中打开含 SKILL.md 的文件夹，把下方提问发给它。网页仅运行练习，不收集论文与答案。</p>
+<div class="prompt"><p id="template">请读 SKILL.md。我想从这篇论文里找自己的课题。
+公开摘要【粘贴摘要】
+研究方向【我关心的问题】
+可用资料【有哪些测量和随访，未知可留空】
+哪些比较值得学？我的资料能回答什么？请区分原文证据和新设想，给出一个可检验的问题及放弃条件。未检索时请标明未查新。</p><button id="copy">复制提问</button><span id="copied" role="status"></span></div>
+<h2 id="clinical">临床练习 · 同一篇论文，换个库还能做吗？</h2>
 <p>在<b>分诊结束时</b>，用临床衰弱量表（CFS）区分老年急诊患者<b>未来 30 天的死亡风险</b>。哪份数据值得继续核查？</p>
 <small>01　比较两份虚构字典 · 均覆盖 65 岁及以上急诊患者</small>
 <section>
@@ -48,11 +88,28 @@ label{font-size:15px}summary{cursor:pointer;font-weight:bold}details{margin-top:
 <p><b>可以另问</b>　对这批存活出院者，离院前 CFS 能否区分出院后 30 天内的死亡风险？</p>
 <p>保留评分和预测时长，改变人群、评分时点和随访起点。需核查失访与事件数，评估区分度及其不确定性。这个问题不能代表所有急诊患者。</p>
 </details>
-<footer><span>参考 <a href="https://github.com/qiuhoudai-dot/paper-dna/blob/main/demo.md">Kaeppeli 等，2020</a>。分诊时点为练习设定。</span><span>v0.2.0 · 虚构案例 · 不收集答案</span></footer>
+<footer><span>参考 <a href="https://github.com/qiuhoudai-dot/paper-dna/blob/main/demo.md">Kaeppeli 等，2020</a>。分诊时点为练习设定。</span><span>v0.3.0 · 虚构案例 · 不收集答案</span></footer>
 </main>
 <script>
 const el = id => document.getElementById(id);
-const buttons = document.querySelectorAll("button");
+const options = document.querySelectorAll(".choices button");
+const answers = [
+  ["可进入核查","同一人四个时点的记录可比较。先排除第 6 小时前已转入者并单独报告，再核实漏测、事件数和转入标准。定时记录不能排除两次测量间的波动。"],
+  ["当前不支持","只看首尾，图里的甲乙完全一样。补回中间时点，或者改问第 6 小时的血压与随后转入 ICU 是否相关。"],
+  ["证据不足","先查每次测量和结果可查的时间。若主要是病重的人测得更勤，他们就更容易被记录到低值。"]
+];
+function pick(i){
+  options.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  el("fit").textContent=answers[i][0];
+  el("why").textContent=answers[i][1];
+}
+options.forEach((b,i)=>{b.onclick=()=>pick(i)});
+pick(1);
+el("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(el("template").textContent);el("copied").textContent="已复制，可以粘贴到 Codex。"}
+  catch{const sel=window.getSelection();sel.selectAllChildren(el("template"));el("copied").textContent="已选中，请手动复制。"}
+};
+const buttons = document.querySelectorAll("nav button");
 const feedback = ["选对了。只有 A 值得继续核查。","B 的评分来得太晚，应选 A。","只有 A。两张表的死亡记录范围不同。","A 可以先做进一步核查。"];
 buttons.forEach((button,i) => {
   button.setAttribute("aria-pressed","false");
